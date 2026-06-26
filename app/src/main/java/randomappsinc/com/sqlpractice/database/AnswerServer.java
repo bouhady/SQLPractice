@@ -48,7 +48,21 @@ public class AnswerServer {
                             ">= (SELECT DISTINCT Salary FROM SALARIES ORDER BY Salary DESC LIMIT 1 OFFSET 2) " +
                             "OR Salary <= (SELECT DISTINCT Salary FROM SALARIES ORDER BY Salary ASC LIMIT 1 OFFSET 2);",
                     "SELECT Department, Count() FROM SALARIES GROUP BY Department;",
-                    "SELECT Department, Count() FROM SALARIES GROUP BY Department ORDER BY COUNT() DESC LIMIT 1;"};
+                    "SELECT Department, Count() FROM SALARIES GROUP BY Department ORDER BY COUNT() DESC LIMIT 1;",
+                    "SELECT First_Name, Last_Name, Book_Name FROM CHECKED_OUT " +
+                            "LEFT JOIN BOOKS ON CHECKED_OUT.Book_ID = BOOKS.Book_ID;",
+                    "SELECT First_Name, Last_Name FROM CHECKED_OUT " +
+                            "LEFT JOIN BOOKS ON CHECKED_OUT.Book_ID = BOOKS.Book_ID WHERE BOOKS.Book_ID IS NULL;",
+                    "SELECT Book_Name, First_Name FROM BOOKS " +
+                            "LEFT JOIN CHECKED_OUT ON BOOKS.Book_ID = CHECKED_OUT.Book_ID;",
+                    "SELECT Book_Name FROM BOOKS " +
+                            "LEFT JOIN CHECKED_OUT ON BOOKS.Book_ID = CHECKED_OUT.Book_ID WHERE CHECKED_OUT.Book_ID IS NULL;",
+                    "SELECT First_Name, Book_Name FROM CHECKED_OUT " +
+                            "LEFT JOIN BOOKS ON CHECKED_OUT.Book_ID = BOOKS.Book_ID " +
+                            "UNION ALL " +
+                            "SELECT First_Name, Book_Name FROM BOOKS " +
+                            "LEFT JOIN CHECKED_OUT ON BOOKS.Book_ID = CHECKED_OUT.Book_ID " +
+                            "WHERE CHECKED_OUT.Book_ID IS NULL;"};
 
     public static String getAnswer(int position)
     {

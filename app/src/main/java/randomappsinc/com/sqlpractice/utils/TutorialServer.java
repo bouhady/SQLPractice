@@ -25,6 +25,9 @@ public class TutorialServer {
     public static final String AND_OR = "AND/OR";
     public static final String COALESCE = "COALESCE";
     public static final String SUM = "SUM";
+    public static final String LEFT_JOIN = "LEFT JOIN";
+    public static final String RIGHT_JOIN = "RIGHT JOIN";
+    public static final String OUTER_JOIN = "FULL OUTER JOIN";
 
     private static TutorialServer instance;
 
@@ -57,6 +60,9 @@ public class TutorialServer {
         ideaToUrl.put(AND_OR, "https://www.w3schools.com/sql/sql_and_or.asp");
         ideaToUrl.put(COALESCE, "https://stackoverflow.com/a/6134463");
         ideaToUrl.put(SUM, "https://www.w3schools.com/sql/sql_count_avg_sum.asp");
+        ideaToUrl.put(LEFT_JOIN, "https://www.w3schools.com/sql/sql_join_left.asp");
+        ideaToUrl.put(RIGHT_JOIN, "https://www.w3schools.com/sql/sql_join_right.asp");
+        ideaToUrl.put(OUTER_JOIN, "https://www.w3schools.com/sql/sql_join_full.asp");
     }
 
     public String getUrl(String idea) {

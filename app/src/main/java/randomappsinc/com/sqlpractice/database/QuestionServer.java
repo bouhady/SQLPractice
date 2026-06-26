@@ -15,7 +15,8 @@ public class QuestionServer {
              {0}, {0}, {1}, {0}, {2},
              {0}, {0}, {0}, {0}, {1, 2},
              {1}, {0}, {0}, {0}, {0},
-             {0}, {0}};
+             {0}, {0}, {1, 2}, {1, 2}, {1, 2},
+             {1, 2}, {1, 2}};
 
     private static String[][] questionIdeaPairings =
            {{TutorialServer.INTRO},
@@ -49,7 +50,12 @@ public class QuestionServer {
             {TutorialServer.MAX, TutorialServer.GROUP_BY},
             {TutorialServer.DISTINCT, TutorialServer.ORDER_BY, TutorialServer.LIMIT, TutorialServer.SUBQUERIES},
             {TutorialServer.GROUP_BY, TutorialServer.COUNT},
-            {TutorialServer.GROUP_BY, TutorialServer.COUNT, TutorialServer.ORDER_BY, TutorialServer.LIMIT}};
+            {TutorialServer.GROUP_BY, TutorialServer.COUNT, TutorialServer.ORDER_BY, TutorialServer.LIMIT},
+            {TutorialServer.LEFT_JOIN},
+            {TutorialServer.LEFT_JOIN, TutorialServer.WHERE},
+            {TutorialServer.RIGHT_JOIN},
+            {TutorialServer.RIGHT_JOIN, TutorialServer.WHERE},
+            {TutorialServer.OUTER_JOIN}};
 
     // Questions stored here in this ghetto hard-coded array
     private static String[] questions =
@@ -103,7 +109,23 @@ public class QuestionServer {
                     "Write a query that returns every department and the number of professors in each one " +
                             "(in this column order).",
                     "Write a query that returns the department with the most professors " +
-                            "and that number (in this column order)."};
+                            "and that number (in this column order).",
+                    "Using a LEFT JOIN, write a query that returns the first name, last name, and book name " +
+                            "(in this column order) for every record in the CHECKED_OUT table. If a checked-out " +
+                            "Book_ID has no match in the BOOKS table, the book name should come back empty (NULL).",
+                    "Using a LEFT JOIN, write a query that returns the first and last name (in this column order) " +
+                            "of every person whose checked-out Book_ID is missing from the BOOKS table.",
+                    "Write a query that returns the book name and the first name of the person who checked it out " +
+                            "(in this column order) for every book in the BOOKS table, including books that were " +
+                            "never checked out (first name should be NULL for those). A RIGHT JOIN is the natural " +
+                            "tool here; in SQLite you can get the same result with a LEFT JOIN by flipping the table order.",
+                    "Write a query that returns the names of all books that have never been checked out (no matching " +
+                            "record in the CHECKED_OUT table). Think of it as the unmatched side of a RIGHT/OUTER JOIN " +
+                            "between CHECKED_OUT and BOOKS.",
+                    "Write a query that returns the first name and book name (in this column order) keeping everything " +
+                            "from both tables: every checked-out record (even with a missing book) and every book " +
+                            "(even if never checked out). This calls for a FULL OUTER JOIN; in SQLite you can emulate " +
+                            "one by UNION-ing a LEFT JOIN with its mirror."};
 
     private Question[] allQuestions = new Question[questions.length];
 
